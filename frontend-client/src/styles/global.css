@@ -149,6 +149,12 @@ h2 {
   border-bottom: none;
 }
 
+.row-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
 /* Forms */
 .form {
   display: flex;

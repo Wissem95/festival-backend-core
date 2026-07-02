@@ -42,6 +42,15 @@ export class CreateTimeSlotUseCase {
     if (input.capacity <= 0) {
       throw new ValidationError('La capacité doit être strictement positive.');
     }
+    // Un créneau doit se situer dans la fenêtre de l'événement.
+    if (
+      input.startsAt.getTime() < event.startsAt.getTime() ||
+      input.endsAt.getTime() > event.endsAt.getTime()
+    ) {
+      throw new ValidationError(
+        "Le créneau doit être compris dans les dates de l'événement.",
+      );
+    }
 
     return this.slots.create({
       eventId: event.id,

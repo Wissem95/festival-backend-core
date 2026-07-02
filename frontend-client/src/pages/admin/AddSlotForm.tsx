@@ -1,16 +1,27 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ApiError, eventsApi } from '../../api/client';
+import { toLocalInputValue } from '../../lib/format';
 
 function toIso(localValue: string): string {
   return new Date(localValue).toISOString();
 }
 
-export function AddSlotForm({ eventId }: { eventId: string }) {
+interface AddSlotFormProps {
+  eventId: string;
+  eventStartsAt?: string;
+  eventEndsAt?: string;
+}
+
+export function AddSlotForm({ eventId, eventStartsAt, eventEndsAt }: AddSlotFormProps) {
   const [id, setId] = useState(eventId);
   const [startsAt, setStartsAt] = useState('');
   const [endsAt, setEndsAt] = useState('');
   const [capacity, setCapacity] = useState(20);
   const [feedback, setFeedback] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+
+  // Bornes du calendrier : le créneau ne peut sortir de la fenêtre de l'événement créé.
+  const minSlot = eventStartsAt ? toLocalInputValue(new Date(eventStartsAt)) : undefined;
+  const maxSlot = eventEndsAt ? toLocalInputValue(new Date(eventEndsAt)) : undefined;
 
   // Pré-remplit l'identifiant lorsqu'un événement vient d'être créé (sans écraser une saisie manuelle).
   useEffect(() => {
@@ -49,6 +60,8 @@ export function AddSlotForm({ eventId }: { eventId: string }) {
           <input
             type="datetime-local"
             value={startsAt}
+            min={minSlot}
+            max={maxSlot}
             onChange={(e) => setStartsAt(e.target.value)}
             required
           />
@@ -58,6 +71,8 @@ export function AddSlotForm({ eventId }: { eventId: string }) {
           <input
             type="datetime-local"
             value={endsAt}
+            min={startsAt || minSlot}
+            max={maxSlot}
             onChange={(e) => setEndsAt(e.target.value)}
             required
           />

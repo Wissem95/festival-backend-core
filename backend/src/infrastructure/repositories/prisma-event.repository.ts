@@ -24,6 +24,11 @@ export class PrismaEventRepository implements EventRepository {
     return rows.map(toEvent);
   }
 
+  async findAll(): Promise<Event[]> {
+    const rows = await this.prisma.event.findMany({ orderBy: { startsAt: 'asc' } });
+    return rows.map(toEvent);
+  }
+
   async create(data: CreateEventData): Promise<Event> {
     const row = await this.prisma.event.create({
       data: {

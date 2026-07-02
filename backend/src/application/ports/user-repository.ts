@@ -14,6 +14,7 @@ export interface UserRepository {
   findByEmail(email: string): Promise<User | null>;
   findAll(): Promise<User[]>;
   create(data: CreateUserData): Promise<User>;
+  updateRole(id: string, role: Role): Promise<User>;
 }
 
 export const USER_REPOSITORY = Symbol('UserRepository');

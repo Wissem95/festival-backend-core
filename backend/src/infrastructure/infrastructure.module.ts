@@ -10,12 +10,14 @@ import { GetEventDetailsUseCase } from '../application/events/get-event-details.
 import { CreateEventUseCase } from '../application/events/create-event.usecase';
 import { UpdateEventUseCase } from '../application/events/update-event.usecase';
 import { CreateTimeSlotUseCase } from '../application/events/create-time-slot.usecase';
+import { AdminListEventsUseCase } from '../application/events/admin-list-events.usecase';
 import { ReserveSlotUseCase } from '../application/reservations/reserve-slot.usecase';
 import { CancelReservationUseCase } from '../application/reservations/cancel-reservation.usecase';
 import { ListMyReservationsUseCase } from '../application/reservations/list-my-reservations.usecase';
 import { CheckInReservationUseCase } from '../application/reservations/check-in-reservation.usecase';
 import { AdminListReservationsUseCase } from '../application/reservations/admin-list-reservations.usecase';
 import { AdminListUsersUseCase } from '../application/users/admin-list-users.usecase';
+import { ChangeUserRoleUseCase } from '../application/users/change-user-role.usecase';
 import { ListVenuesUseCase } from '../application/venues/list-venues.usecase';
 
 import { EVENT_REPOSITORY, EventRepository } from '../application/ports/event-repository';
@@ -74,6 +76,11 @@ const useCases: Provider[] = [
   {
     provide: ListPublishedEventsUseCase,
     useFactory: (events: EventRepository) => new ListPublishedEventsUseCase(events),
+    inject: [EVENT_REPOSITORY],
+  },
+  {
+    provide: AdminListEventsUseCase,
+    useFactory: (events: EventRepository) => new AdminListEventsUseCase(events),
     inject: [EVENT_REPOSITORY],
   },
   {
@@ -143,6 +150,11 @@ const useCases: Provider[] = [
     inject: [USER_REPOSITORY],
   },
   {
+    provide: ChangeUserRoleUseCase,
+    useFactory: (users: UserRepository) => new ChangeUserRoleUseCase(users),
+    inject: [USER_REPOSITORY],
+  },
+  {
     provide: ListVenuesUseCase,
     useFactory: (venues: VenueRepository) => new ListVenuesUseCase(venues),
     inject: [VENUE_REPOSITORY],
@@ -176,6 +188,8 @@ const useCases: Provider[] = [
     CheckInReservationUseCase,
     AdminListReservationsUseCase,
     AdminListUsersUseCase,
+    ChangeUserRoleUseCase,
+    AdminListEventsUseCase,
     ListVenuesUseCase,
     TOKEN_SERVICE,
   ],

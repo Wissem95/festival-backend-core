@@ -125,8 +125,11 @@ export const venuesApi = {
 };
 
 export const adminApi = {
+  events: () => request<EventSummary[]>('/admin/events'),
   reservations: () => request<AdminReservation[]>('/admin/reservations'),
   users: () => request<User[]>('/admin/users'),
+  updateUserRole: (id: string, role: string) =>
+    request<User>(`/admin/users/${id}/role`, { method: 'PATCH', body: { role } }),
 };
 
 export const authStorage = {

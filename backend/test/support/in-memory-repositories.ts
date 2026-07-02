@@ -10,6 +10,7 @@ import { Event } from '../../src/domain/events/event.entity';
 import { TimeSlot } from '../../src/domain/events/time-slot.entity';
 import { ReservationStatus } from '../../src/domain/reservations/reservation-status';
 import { Reservation } from '../../src/domain/reservations/reservation.entity';
+import { Role } from '../../src/domain/users/role';
 import { User } from '../../src/domain/users/user.entity';
 import { Venue } from '../../src/domain/venues/venue.entity';
 
@@ -48,6 +49,22 @@ export class InMemoryUserRepository implements UserRepository {
     this.users.push(user);
     return user;
   }
+
+  async updateRole(id: string, role: Role): Promise<User> {
+    const index = this.users.findIndex((u) => u.id === id);
+    const current = this.users[index];
+    const updated = new User({
+      id: current.id,
+      email: current.email,
+      passwordHash: current.passwordHash,
+      firstName: current.firstName,
+      lastName: current.lastName,
+      role,
+      createdAt: current.createdAt,
+    });
+    this.users[index] = updated;
+    return updated;
+  }
 }
 
 export class InMemoryVenueRepository implements VenueRepository {
@@ -71,6 +88,10 @@ export class InMemoryEventRepository implements EventRepository {
 
   async findPublished(): Promise<Event[]> {
     return this.events.filter((e) => e.isPublished());
+  }
+
+  async findAll(): Promise<Event[]> {
+    return [...this.events];
   }
 
   async create(data: CreateEventData): Promise<Event> {

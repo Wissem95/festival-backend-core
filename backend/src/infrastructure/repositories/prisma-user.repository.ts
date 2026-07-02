@@ -1,3 +1,4 @@
+import { Role } from '../../domain/users/role';
 import { User } from '../../domain/users/user.entity';
 import { CreateUserData, UserRepository } from '../../application/ports/user-repository';
 import { PrismaModelClient } from '../prisma/prisma.service';
@@ -31,6 +32,11 @@ export class PrismaUserRepository implements UserRepository {
         role: data.role,
       },
     });
+    return toUser(row);
+  }
+
+  async updateRole(id: string, role: Role): Promise<User> {
+    const row = await this.prisma.user.update({ where: { id }, data: { role } });
     return toUser(row);
   }
 }

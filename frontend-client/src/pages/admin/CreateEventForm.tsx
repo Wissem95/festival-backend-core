@@ -1,12 +1,15 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ApiError, eventsApi, venuesApi } from '../../api/client';
-import type { Venue } from '../../api/types';
+import type { EventSummary, Venue } from '../../api/types';
+import { toLocalInputValue } from '../../lib/format';
 
 function toIso(localValue: string): string {
   return new Date(localValue).toISOString();
 }
 
-export function CreateEventForm({ onCreated }: { onCreated?: (eventId: string) => void }) {
+export function CreateEventForm({ onCreated }: { onCreated?: (event: EventSummary) => void }) {
+  // Empêche de choisir une date passée dans le calendrier.
+  const nowLocal = toLocalInputValue(new Date());
   const [venues, setVenues] = useState<Venue[]>([]);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -43,7 +46,7 @@ export function CreateEventForm({ onCreated }: { onCreated?: (eventId: string) =
         status,
       });
       setFeedback({ tone: 'ok', text: `Événement créé (id ${created.id}).` });
-      onCreated?.(created.id);
+      onCreated?.(created);
     } catch (err) {
       setFeedback({
         tone: 'error',
@@ -78,6 +81,7 @@ export function CreateEventForm({ onCreated }: { onCreated?: (eventId: string) =
           <input
             type="datetime-local"
             value={startsAt}
+            min={nowLocal}
             onChange={(e) => setStartsAt(e.target.value)}
             required
           />
@@ -87,6 +91,7 @@ export function CreateEventForm({ onCreated }: { onCreated?: (eventId: string) =
           <input
             type="datetime-local"
             value={endsAt}
+            min={startsAt || nowLocal}
             onChange={(e) => setEndsAt(e.target.value)}
             required
           />

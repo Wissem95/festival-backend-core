@@ -26,6 +26,7 @@ export interface UpdateEventData {
 export interface EventRepository {
   findById(id: string): Promise<Event | null>;
   findPublished(): Promise<Event[]>;
+  findAll(): Promise<Event[]>;
   create(data: CreateEventData): Promise<Event>;
   update(id: string, data: UpdateEventData): Promise<Event>;
 }
