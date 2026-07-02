@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../auth/AuthContext';
+import { roleLabel } from '../lib/labels';
 import { CreateEventForm } from './admin/CreateEventForm';
 import { AddSlotForm } from './admin/AddSlotForm';
 import { CheckInForm } from './admin/CheckInForm';
@@ -23,7 +24,7 @@ export function AdminPage() {
     <section className="admin">
       <div className="page-head">
         <h1>Administration</h1>
-        <p className="muted">Actions disponibles selon votre rôle : {user.role}.</p>
+        <p className="muted">Actions disponibles selon votre rôle : {roleLabel(user.role)}.</p>
       </div>
 
       {canManageEvents && (

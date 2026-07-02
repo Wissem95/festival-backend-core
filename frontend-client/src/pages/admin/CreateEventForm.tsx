@@ -96,18 +96,18 @@ export function CreateEventForm({ onCreated }: { onCreated?: (eventId: string) =
         <label className="field">
           <span>Rôle minimum</span>
           <select value={minRole} onChange={(e) => setMinRole(e.target.value)}>
-            <option value="VISITOR">VISITOR</option>
-            <option value="ORGANIZER">ORGANIZER</option>
-            <option value="STAFF">STAFF</option>
-            <option value="ADMIN">ADMIN</option>
+            <option value="VISITOR">Visiteur</option>
+            <option value="ORGANIZER">Organisateur</option>
+            <option value="STAFF">Personnel</option>
+            <option value="ADMIN">Administrateur</option>
           </select>
         </label>
         <label className="field">
           <span>Statut</span>
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="DRAFT">DRAFT</option>
-            <option value="PUBLISHED">PUBLISHED</option>
-            <option value="CANCELLED">CANCELLED</option>
+            <option value="DRAFT">Brouillon</option>
+            <option value="PUBLISHED">Publié</option>
+            <option value="CANCELLED">Annulé</option>
           </select>
         </label>
       </div>

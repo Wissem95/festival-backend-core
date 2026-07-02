@@ -206,6 +206,9 @@ NestJS ni Prisma (l'`UnitOfWork` in-memory exécute le travail directement).
 
 ## Matrice des rôles et permissions
 
+Rôles (valeur technique = libellé affiché dans l'interface) :
+`VISITOR` = Visiteur · `ORGANIZER` = Organisateur · `STAFF` = Personnel · `ADMIN` = Administrateur.
+
 | Action | VISITOR | ORGANIZER | STAFF | ADMIN |
 | --- | :---: | :---: | :---: | :---: |
 | Consulter les événements publiés | ✅ | ✅ | ✅ | ✅ |

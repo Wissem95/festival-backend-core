@@ -2,12 +2,13 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { ApiError } from '../api/client';
+import { roleLabel } from '../lib/labels';
 
-const DEMO_ACCOUNTS = [
-  'admin@festival.local',
-  'organizer@festival.local',
-  'staff@festival.local',
-  'visitor@festival.local',
+const DEMO_ACCOUNTS: { email: string; role: string }[] = [
+  { email: 'admin@festival.local', role: 'ADMIN' },
+  { email: 'organizer@festival.local', role: 'ORGANIZER' },
+  { email: 'staff@festival.local', role: 'STAFF' },
+  { email: 'visitor@festival.local', role: 'VISITOR' },
 ];
 
 export function LoginPage() {
@@ -100,17 +101,18 @@ export function LoginPage() {
           <p>Comptes de démonstration (mot de passe : Password123!) :</p>
           <ul>
             {DEMO_ACCOUNTS.map((account) => (
-              <li key={account}>
+              <li key={account.email}>
                 <button
                   className="link"
                   onClick={() => {
                     setMode('login');
-                    setEmail(account);
+                    setEmail(account.email);
                     setPassword('Password123!');
                   }}
                 >
-                  {account}
+                  {account.email}
                 </button>
+                <span className="muted"> — {roleLabel(account.role)}</span>
               </li>
             ))}
           </ul>
