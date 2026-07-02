@@ -1,0 +1,121 @@
+import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
+import { ApiError } from '../api/client';
+
+const DEMO_ACCOUNTS = [
+  'admin@festival.local',
+  'organizer@festival.local',
+  'staff@festival.local',
+  'visitor@festival.local',
+];
+
+export function LoginPage() {
+  const { login, register } = useAuth();
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [email, setEmail] = useState('visitor@festival.local');
+  const [password, setPassword] = useState('Password123!');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    setError(null);
+    setBusy(true);
+    try {
+      if (mode === 'login') {
+        await login(email, password);
+      } else {
+        await register({ email, password, firstName, lastName });
+      }
+      navigate('/events');
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Échec de la requête.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="auth-layout">
+      <div className="card auth-card">
+        <div className="tabs">
+          <button
+            className={mode === 'login' ? 'tabs__item tabs__item--active' : 'tabs__item'}
+            onClick={() => setMode('login')}
+          >
+            Connexion
+          </button>
+          <button
+            className={mode === 'register' ? 'tabs__item tabs__item--active' : 'tabs__item'}
+            onClick={() => setMode('register')}
+          >
+            Inscription
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="form">
+          {mode === 'register' && (
+            <div className="form__row">
+              <label className="field">
+                <span>Prénom</span>
+                <input value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+              </label>
+              <label className="field">
+                <span>Nom</span>
+                <input value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+              </label>
+            </div>
+          )}
+          <label className="field">
+            <span>Email</span>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </label>
+          <label className="field">
+            <span>Mot de passe</span>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </label>
+
+          {error && <p className="alert alert--error">{error}</p>}
+
+          <button type="submit" className="button button--primary" disabled={busy}>
+            {busy ? 'Veuillez patienter…' : mode === 'login' ? 'Se connecter' : "S'inscrire"}
+          </button>
+        </form>
+
+        <div className="auth-hint">
+          <p>Comptes de démonstration (mot de passe : Password123!) :</p>
+          <ul>
+            {DEMO_ACCOUNTS.map((account) => (
+              <li key={account}>
+                <button
+                  className="link"
+                  onClick={() => {
+                    setMode('login');
+                    setEmail(account);
+                    setPassword('Password123!');
+                  }}
+                >
+                  {account}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}

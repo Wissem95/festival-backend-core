@@ -1,0 +1,16 @@
+{
+  "name": "festival-backend-core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Festival Backend Core - plateforme de gestion d'un festival de photographie",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./*\" dev",
+    "build": "pnpm --filter \"./*\" build",
+    "test": "pnpm --filter backend test",
+    "prisma:migrate": "pnpm --filter backend prisma:migrate",
+    "prisma:seed": "pnpm --filter backend prisma:seed"
+  }
+}

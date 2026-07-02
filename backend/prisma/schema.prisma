@@ -1,0 +1,80 @@
+// Schéma Prisma - persistance SQLite.
+// Note : SQLite ne supporte pas les enums Prisma. Les champs role / status / minRole
+// sont donc des String contraints par les enums du domaine (voir src/domain) et
+// validés à l'entrée par les DTO (class-validator). Les repositories isolent cette
+// contrainte : remplacer SQLite par PostgreSQL se fait sans toucher au domaine.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  role         String   @default("VISITOR")
+  createdAt    DateTime @default(now())
+
+  events       Event[]       @relation("OrganizerEvents")
+  reservations Reservation[]
+}
+
+model Venue {
+  id       String  @id @default(cuid())
+  name     String
+  address  String
+  capacity Int
+
+  events   Event[]
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  venueId     String
+  organizerId String
+  startsAt    DateTime
+  endsAt      DateTime
+  status      String   @default("DRAFT")
+  minRole     String   @default("VISITOR")
+  createdAt   DateTime @default(now())
+
+  venue     Venue      @relation(fields: [venueId], references: [id])
+  organizer User       @relation("OrganizerEvents", fields: [organizerId], references: [id])
+  slots     TimeSlot[]
+}
+
+model TimeSlot {
+  id       String   @id @default(cuid())
+  eventId  String
+  startsAt DateTime
+  endsAt   DateTime
+  capacity Int
+
+  event        Event         @relation(fields: [eventId], references: [id])
+  reservations Reservation[]
+}
+
+model Reservation {
+  id          String    @id @default(cuid())
+  userId      String
+  slotId      String
+  status      String    @default("CONFIRMED")
+  createdAt   DateTime  @default(now())
+  cancelledAt DateTime?
+  checkedInAt DateTime?
+
+  user User     @relation(fields: [userId], references: [id])
+  slot TimeSlot @relation(fields: [slotId], references: [id])
+
+  @@index([userId])
+  @@index([slotId])
+}
