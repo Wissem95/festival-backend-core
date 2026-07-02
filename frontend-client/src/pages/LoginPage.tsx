@@ -15,8 +15,8 @@ export function LoginPage() {
   const { login, register } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState<'login' | 'register'>('login');
-  const [email, setEmail] = useState('visitor@festival.local');
-  const [password, setPassword] = useState('Password123!');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -63,11 +63,21 @@ export function LoginPage() {
             <div className="form__row">
               <label className="field">
                 <span>Prénom</span>
-                <input value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+                <input
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  placeholder="Prénom"
+                  required
+                />
               </label>
               <label className="field">
                 <span>Nom</span>
-                <input value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+                <input
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  placeholder="Nom"
+                  required
+                />
               </label>
             </div>
           )}
@@ -77,6 +87,7 @@ export function LoginPage() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              placeholder="prenom.nom@exemple.com"
               required
             />
           </label>
@@ -86,6 +97,7 @@ export function LoginPage() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
               required
             />
           </label>
